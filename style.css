@@ -1,0 +1,162 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* SCENE */
+.scene { position: fixed; inset: 0; z-index: -5; }
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, #0a1a3f, #020024, #6b0000);
+}
+
+/* ⭐ STARS */
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white, transparent),
+    radial-gradient(1px 1px at 40% 60%, white, transparent),
+    radial-gradient(1px 1px at 70% 30%, white, transparent),
+    radial-gradient(1px 1px at 90% 80%, white, transparent);
+  opacity: 0.8;
+}
+
+/* ❄️ SNOW */
+.snow {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 20px, white, transparent),
+    radial-gradient(3px 3px at 120px 140px, white, transparent),
+    radial-gradient(2px 2px at 220px 260px, white, transparent);
+  animation: snowFall linear infinite;
+}
+
+.snow1 { animation-duration: 10s; }
+.snow2 { animation-duration: 14s; opacity: .8; }
+.snow3 { animation-duration: 18s; opacity: .6; }
+.snow4 { animation-duration: 22s; opacity: .5; }
+
+.surprise {
+  display: none;
+  animation-duration: 5s;
+  opacity: 1;
+}
+
+@keyframes snowFall {
+  from { transform: translateY(-100px); }
+  to { transform: translateY(100vh); }
+}
+
+/* 🎅 SANTA SVG */
+.santa-svg {
+  position: fixed;
+  width: 180px;
+  animation: orbit 28s linear infinite;
+  filter: drop-shadow(0 0 15px gold);
+}
+
+@keyframes orbit {
+  0% { transform: translate(-200px, 20vh); }
+  50% { transform: translate(90vw, 70vh); }
+  100% { transform: translate(-200px, 20vh); }
+}
+
+/* 🎄 CARD */
+.card {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: auto;
+  background: rgba(255,255,255,0.15);
+  padding: 40px 60px;
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+  backdrop-filter: blur(12px);
+  max-width: 500px;
+}
+
+.tree {
+  font-size: 4.5rem;
+  animation: glow 1.2s infinite alternate;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 10px lime); }
+  to { filter: drop-shadow(0 0 35px gold); }
+}
+
+.click-text {
+  color: gold;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+/* 🎁 POPUP */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-box {
+  background: #0a1a3f;
+  padding: 30px 40px;
+  border-radius: 20px;
+  color: white;
+  text-align: center;
+}
+
+/* 🟡 FIXED YELLOW CLOSE BUTTON */
+.close-btn {
+  background: linear-gradient(135deg, #ffd700, #ffb703);
+  color: #1a1a1a;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 0 15px rgba(255,215,0,.6);
+  transition: all .25s ease;
+}
+
+.close-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(255,215,0,.9);
+}
+
+/* 🎉 FALLING ITEMS */
+.falling-santas span,
+.falling-stars span {
+  position: fixed;
+  top: -40px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+.start {
+  position: fixed;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  color: white;
+}
